@@ -1,0 +1,96 @@
+{
+  "url": "http://127.0.0.1:5173/",
+  "defects": [],
+  "warnings": [],
+  "hints": [
+    {
+      "id": "hint_north_cache",
+      "lat": 11.6,
+      "lon": 42,
+      "pathDist": 3.5,
+      "reachable": true
+    },
+    {
+      "id": "hint_south_cache",
+      "lat": 11.8,
+      "lon": 96,
+      "pathDist": 3.4,
+      "reachable": true
+    },
+    {
+      "id": "hint_far_west",
+      "lat": 11.5,
+      "lon": -96,
+      "pathDist": 2.8,
+      "reachable": true
+    },
+    {
+      "id": "hint_studio_back",
+      "lat": 11.7,
+      "lon": -22,
+      "pathDist": 3.6,
+      "reachable": true
+    },
+    {
+      "id": "hint_campus",
+      "lat": 11.9,
+      "lon": 16,
+      "pathDist": 4,
+      "reachable": true
+    }
+  ],
+  "endings": [
+    {
+      "hints": 2,
+      "expect": "path",
+      "label": "필수만(힌트2)",
+      "showEnding": true,
+      "branch": "path",
+      "title": "충분한 기록으로 마침표를 찍었습니다",
+      "stats": {
+        "mails": 9,
+        "mailTotal": 9,
+        "hints": 2,
+        "hintTotal": 5,
+        "hintQuestTarget": 2,
+        "minigameScore": 0
+      },
+      "uiVisible": true
+    },
+    {
+      "hints": 3,
+      "expect": "curious",
+      "label": "힌트3+",
+      "showEnding": true,
+      "branch": "curious",
+      "title": "조금 더 들여다본 갈림길",
+      "stats": {
+        "mails": 9,
+        "mailTotal": 9,
+        "hints": 3,
+        "hintTotal": 5,
+        "hintQuestTarget": 2,
+        "minigameScore": 0
+      },
+      "uiVisible": true
+    },
+    {
+      "hints": 5,
+      "expect": "deep",
+      "label": "힌트전부",
+      "showEnding": true,
+      "branch": "deep",
+      "title": "숨은 메모까지 모두 펼쳤습니다",
+      "stats": {
+        "mails": 9,
+        "mailTotal": 9,
+        "hints": 5,
+        "hintTotal": 5,
+        "hintQuestTarget": 2,
+        "minigameScore": 60
+      },
+      "uiVisible": true
+    }
+  ],
+  "pass": true
+}

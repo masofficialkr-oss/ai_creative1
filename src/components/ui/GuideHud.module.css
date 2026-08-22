@@ -1,0 +1,61 @@
+.wrap {
+  position: fixed;
+  top: 58px;
+  left: 50%;
+  z-index: 46;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.banner,
+.bannerHint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #f4f7f2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.banner {
+  background: rgba(18, 28, 20, 0.72);
+}
+
+.bannerHint {
+  background: rgba(48, 24, 64, 0.82);
+}
+
+.arrow {
+  display: inline-block;
+  color: #a3e635;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.bannerHint .arrow {
+  color: #ce93d8;
+}
+
+.dist {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #ffe082;
+}
+
+.bannerHint .dist {
+  color: #e1bee7;
+}
+
+.modeTag {
+  font-size: 0.72rem;
+  opacity: 0.8;
+  letter-spacing: 0.08em;
+}
+
+.hint {
+  opacity: 0.65;
+  font-size: 0.75rem;
+}

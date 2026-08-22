@@ -1,0 +1,72 @@
+{
+  "profile": {
+    "name": "Portfolio Globe",
+    "title": "실패와 성공의 갈림길",
+    "summary": "지구본형 맵을 탐험하며 B2G·공모전·1인 개발 실적을 해금하는 포트폴리오"
+  },
+  "interactables": [
+    {
+      "id": "uiseong_canal",
+      "title": "의성 농업유산 수로 파빌리온",
+      "category": "success",
+      "lat": 58,
+      "lon": -35,
+      "color": "#7cb342",
+      "body": "2026.07 | 의성군 금성면 농업유산 실감형 수로 게임 B2G 프로젝트\n\n전통수리농업시스템을 체험형 웹 게임으로 구현한 B2G 프로젝트입니다.\n농림축산식품부 기획조정실장 및 의성군청 담당자 대상 시연을 진행했습니다."
+    },
+    {
+      "id": "nec_election",
+      "title": "선관위 선거 게임 홀",
+      "category": "success",
+      "lat": 55,
+      "lon": 5,
+      "color": "#5c6bc0",
+      "body": "2026.04 | 중앙선거관리위원회 선거 게임 총괄 기획 및 라이브 서비스\n\n선거 교육·참여를 위한 인터랙티브 게임을 총괄 기획하고 라이브 서비스했습니다.\nhttps://www.nec.go.kr/site/nec/04/10402060000002026043010.jsp"
+    },
+    {
+      "id": "molit_award",
+      "title": "국토교통부 장관상 기념탑",
+      "category": "success",
+      "lat": 62,
+      "lon": 45,
+      "color": "#f4d03f",
+      "body": "2026.07 | 국토교통부 국민제안 아이디어 공모전 장관상 수상\n\n국민제안 아이디어 공모전에서 국토교통부 장관상을 수상했습니다."
+    },
+    {
+      "id": "contest_plaza",
+      "title": "공모전·경진대회 광장",
+      "category": "success",
+      "lat": 68,
+      "lon": 20,
+      "color": "#e8a87c",
+      "body": "공모전 / 경진대회 수상·본선\n\n• 2026.07 | 2026 청강 AI 크리에이티브 부스트 공모전 본선 진행 중\n• 2026.06 | 전공 간 융복합 콘텐츠 제작 프로젝트 본선 진행 중\n• 2025.12 | RISE Culture&Art 창업 경진대회 동상 — 인스턴트 게임 숏폼 플랫폼 '플릭'\n• 2025.11 | 제11회 START-UP ESG 창업아이디어 경진대회 혁신상 — '로그유'\n• 2025.09 | 교내 창업아이디어 경진대회 최우수상 — AI 게이미피케이션 헬스케어 '로그유'"
+    },
+    {
+      "id": "support_office",
+      "title": "지원·장학 오피스",
+      "category": "success",
+      "lat": 50,
+      "lon": 85,
+      "color": "#85cdca",
+      "body": "지원사업 / 장학사업\n\n• 2026.05 | 교내 창업지원사업 선정 및 자금 유치\n• 2026.04 | 전문기술인재장학 선정"
+    },
+    {
+      "id": "solo_arcade",
+      "title": "1인 개발 아케이드",
+      "category": "success",
+      "lat": 48,
+      "lon": -95,
+      "color": "#e27d60",
+      "body": "1인 개발\n\n• 2026.05 | 모바일 하이퍼캐주얼 지뢰찾기 BoomSweeper\n• 2026.03 | 하드코어 플랫포머 Fake-out! 개발"
+    },
+    {
+      "id": "asset_studio",
+      "title": "3D 에셋 스튜디오",
+      "category": "success",
+      "lat": 52,
+      "lon": 150,
+      "color": "#c38d9e",
+      "body": "스튜디오\n\n• 2026.02 | 글로벌 3D 에셋 스토어 자체 제작 리소스 입점 및 수익 창출"
+    }
+  ]
+}

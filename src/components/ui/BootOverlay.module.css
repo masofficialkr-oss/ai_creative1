@@ -1,0 +1,98 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(120, 170, 120, 0.22), transparent 45%),
+    radial-gradient(circle at 70% 80%, rgba(90, 140, 180, 0.18), transparent 40%),
+    rgba(12, 16, 14, 0.72);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+
+.panel {
+  width: min(92vw, 420px);
+  padding: 28px 24px;
+  text-align: center;
+  color: #f4f7f2;
+}
+
+.brand {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9fbf9a;
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  line-height: 1.25;
+  font-weight: 650;
+  color: #f7faf5;
+}
+
+.copy {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(244, 247, 242, 0.82);
+}
+
+.cta {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #132015;
+  background: #c8e3b8;
+  cursor: pointer;
+}
+
+.cta:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.cta:not(:disabled):hover {
+  filter: brightness(1.05);
+}
+
+.hint {
+  margin: 16px 0 0;
+  font-size: 0.78rem;
+  color: rgba(244, 247, 242, 0.55);
+}
+
+.hint code {
+  font-family: ui-monospace, Consolas, monospace;
+  color: #d7eccf;
+}
+
+.errorPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #120f12;
+  color: #f5e9e9;
+  text-align: center;
+}
+
+.errorPanel h1 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+}
+
+.errorPanel p {
+  margin: 0 0 8px;
+  max-width: 520px;
+  line-height: 1.5;
+}

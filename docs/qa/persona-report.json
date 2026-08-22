@@ -1,0 +1,168 @@
+{
+  "requirements": {
+    "boot_cta": {
+      "pass": true,
+      "note": ""
+    },
+    "canvas_ok": {
+      "pass": true,
+      "note": ""
+    },
+    "no_page_error": {
+      "pass": true,
+      "note": ""
+    },
+    "walk_moves": {
+      "pass": true,
+      "note": "최종 0.6u · 페르소나 중 이동 확인"
+    },
+    "sprint_moves": {
+      "pass": true,
+      "note": "통과"
+    },
+    "cam_lag_ok": {
+      "pass": true,
+      "note": "maxLag=0.13377765371444802"
+    },
+    "surface_stick": {
+      "pass": true,
+      "note": "height=0.50"
+    },
+    "guide_g": {
+      "pass": true,
+      "note": "확인"
+    },
+    "kst_clock": {
+      "pass": true,
+      "note": "{\"ui\":{\"date\":\"2026.08.22\",\"time\":\"14:55\"},\"seoul\":{\"date\":\"2026.08.22\",\"time\":\"14:55\"}}"
+    },
+    "key_clear_blur": {
+      "pass": true,
+      "note": ""
+    },
+    "collection_tray": {
+      "pass": true,
+      "note": ""
+    },
+    "draw_calls": {
+      "pass": true,
+      "note": "calls=90"
+    },
+    "interact_prompt": {
+      "pass": true,
+      "note": "프롬프트/카피 존재"
+    },
+    "no_blank_sprint": {
+      "pass": true,
+      "note": "OK"
+    },
+    "persona_finish": {
+      "pass": true,
+      "note": ""
+    }
+  },
+  "personas": [
+    {
+      "id": 1,
+      "name": "신입 관람객",
+      "role": "전시 첫 방문 학생, 조작 미숙",
+      "goal": "시작 → 짧게 걷기 → G로 안내 켜기",
+      "expectedMinutes": 2,
+      "bottleneckRisk": "시작 버튼·키 안내를 못 찾음",
+      "missRisk": "우표 위치",
+      "playSeconds": 11,
+      "churnRisk": "low",
+      "found": [
+        "짧은 전진",
+        "G 안내 ON"
+      ],
+      "missed": [],
+      "notes": [],
+      "clearPossible": true
+    },
+    {
+      "id": 2,
+      "name": "청강 재학생",
+      "role": "게임콘텐츠 전공, 탐험 적극",
+      "goal": "달리기 포함 루프 일부 + 안내 사용",
+      "expectedMinutes": 5,
+      "bottleneckRisk": "건물 진입·상호작용 지점",
+      "missRisk": "외곽 캠퍼스·숨은 힌트",
+      "playSeconds": 8,
+      "churnRisk": "low",
+      "found": [
+        "달리기 탐험"
+      ],
+      "missed": [],
+      "notes": [
+        "달리기 4초 이동 21.5u",
+        "카메라 lag 1.813"
+      ],
+      "clearPossible": true
+    },
+    {
+      "id": 3,
+      "name": "심사위원(완성도)",
+      "role": "결함·프레임·메시지 전달 중심",
+      "goal": "오류 없이 이동·시계·수집 UI·성능 확인",
+      "expectedMinutes": 4,
+      "bottleneckRisk": "프레임 드랍·흰화면",
+      "missRisk": "핵심 메시지(우표/우편)",
+      "playSeconds": 5,
+      "churnRisk": "low",
+      "found": [
+        "수집함",
+        "KST 시계",
+        "드로우콜 90"
+      ],
+      "missed": [],
+      "notes": [],
+      "clearPossible": true
+    },
+    {
+      "id": 4,
+      "name": "비게이머 학부모",
+      "role": "느린 조작, 짧은 체류",
+      "goal": "걷기만으로 전방 풍경 확인 후 이탈 가능 지점",
+      "expectedMinutes": 3,
+      "bottleneckRisk": "포인터락·시점",
+      "missRisk": "상호작용 전부",
+      "playSeconds": 6,
+      "churnRisk": "high",
+      "found": [
+        "느린 탐험·지면 유지"
+      ],
+      "missed": [],
+      "notes": [
+        "비게이머는 3분 내 이탈 가능 — 첫 우편까지 유도 필요"
+      ],
+      "clearPossible": true
+    },
+    {
+      "id": 5,
+      "name": "기술 심사/동료",
+      "role": "탭 전환·스프린트·안정성",
+      "goal": "blur 키 고착·달리기 카메라·성능 예산",
+      "expectedMinutes": 6,
+      "bottleneckRisk": "키 고착·카메라 lag",
+      "missRisk": "장시간 루프 완주",
+      "playSeconds": 24,
+      "churnRisk": "low",
+      "found": [
+        "blur 후 키 고착 없음",
+        "달리기 카메라 추적 양호",
+        "달리기 후 화면 유지"
+      ],
+      "missed": [],
+      "notes": [
+        "스프린트 2.5초 0.1u, camLagMax 0.134"
+      ],
+      "clearPossible": true
+    }
+  ],
+  "coverage": 100,
+  "defects": [],
+  "warnings": [],
+  "pageErrors": [],
+  "실행시각": "2026-08-22T05:55:53.039Z"
+}

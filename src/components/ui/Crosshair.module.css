@@ -1,0 +1,35 @@
+/* 주인공 머리를 가리지 않도록 화면 중앙보다 살짝 위에 둔다. */
+.reticle {
+  position: fixed;
+  top: 44%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: 20;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reticle {
+    animation: none;
+  }
+}

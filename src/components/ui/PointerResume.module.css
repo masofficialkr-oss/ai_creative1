@@ -1,0 +1,32 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  background: rgba(8, 12, 16, 0.45);
+  pointer-events: auto;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #102018;
+  background: #a3e635;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  color: #e8efe6;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}

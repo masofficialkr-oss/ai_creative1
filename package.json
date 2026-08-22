@@ -1,0 +1,45 @@
+{
+  "name": "ai_creative",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "measure:glb": "node scripts/measure-glb.mjs",
+    "verify:corridor": "node scripts/verify-corridor.mjs",
+    "verify:matrix": "node scripts/verify-surface-matrix.mjs",
+    "verify:ribbon": "node scripts/verify-ribbon.mjs",
+    "verify": "npm run verify:matrix && npm run verify:ribbon && npm run verify:corridor",
+    "qa": "node scripts/qa/capture.mjs",
+    "qa:personas": "node scripts/qa/persona-play.mjs",
+    "qa:pointer": "node scripts/qa/check-pointer-session.mjs",
+    "qa:ending": "node scripts/qa/check-ending-reachability.mjs",
+    "qa:cycle": "node scripts/qa/check-full-cycle.mjs",
+    "gate": "npm run lint && npm run verify && npm run qa:pointer && npm run qa:ending && npm run build"
+  },
+  "dependencies": {
+    "@pmndrs/detect-gpu": "^6.0.15",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@react-three/rapier": "^2.2.0",
+    "howler": "^2.2.4",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "three": "^0.185.1",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/howler": "^2.2.13",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "oxlint": "^1.71.0",
+    "playwright": "^1.62.1",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.1.1"
+  }
+}

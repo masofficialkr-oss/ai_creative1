@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BoomSweeper</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, sans-serif; background: #1e272e; color: #f5f6fa;
+      display: grid; place-items: center; min-height: 100vh;
+    }
+    .wrap { width: min(100%, 360px); padding: 12px; text-align: center; }
+    h1 { font-size: 1.1rem; margin: 0 0 8px; color: #ff7675; }
+    .meta { opacity: 0.75; font-size: 0.8rem; margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin: 10px 0; }
+    button.cell {
+      aspect-ratio: 1; border: 0; border-radius: 4px; background: #636e72; color: #fff;
+      font-weight: 700; cursor: pointer; font-size: 0.75rem;
+    }
+    button.cell.open { background: #b2bec3; color: #2d3436; }
+    button.cell.mine { background: #d63031; }
+    button.cell.flag { background: #0984e3; }
+    .bar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; align-items: center; }
+    .bar button {
+      border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 650; cursor: pointer;
+      background: #fd79a8; color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>BoomSweeper</h1>
+    <p class="meta">좌클릭 열기 · 우클릭 깃발 · 지뢰 10개</p>
+    <div class="bar">
+      <button type="button" id="reset">다시</button>
+      <span id="status">시작!</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <script>
+    const W = 8, H = 8, MINES = 10
+    let cells = []
+    let alive = true
+    let opened = 0
+    const grid = document.getElementById('grid')
+    const status = document.getElementById('status')
+
+    function sendScore(score) {
+      window.parent.postMessage({ type: 'minigame-score', gameId: 'mg_boomsweeper', score }, '*')
+    }
+
+    function neighbors(i) {
+      const x = i % W, y = (i / W) | 0
+      const out = []
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue
+        const nx = x + dx, ny = y + dy
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue
+        out.push(ny * W + nx)
+      }
+      return out
+    }
+
+    function build() {
+      cells = Array.from({ length: W * H }, () => ({ mine: false, open: false, flag: false, n: 0 }))
+      let placed = 0
+      while (placed < MINES) {
+        const i = (Math.random() * cells.length) | 0
+        if (!cells[i].mine) { cells[i].mine = true; placed++ }
+      }
+      cells.forEach((c, i) => {
+        c.n = neighbors(i).filter((j) => cells[j].mine).length
+      })
+      alive = true
+      opened = 0
+      status.textContent = '지뢰 ' + MINES
+      render()
+    }
+
+    function reveal(i) {
+      const c = cells[i]
+      if (!alive || c.open || c.flag) return
+      c.open = true
+      if (c.mine) {
+        alive = false
+        cells.forEach((x) => { if (x.mine) x.open = true })
+        status.textContent = '폭발!'
+        sendScore(0)
+        render()
+        return
+      }
+      opened++
+      if (c.n === 0) neighbors(i).forEach(reveal)
+      const safe = W * H - MINES
+      if (opened >= safe) {
+        alive = false
+        status.textContent = '클리어!'
+        sendScore(1200)
+      }
+      render()
+    }
+
+    function render() {
+      grid.innerHTML = ''
+      cells.forEach((c, i) => {
+        const b = document.createElement('button')
+        b.type = 'button'
+        b.className = 'cell' + (c.open ? ' open' : '') + (c.open && c.mine ? ' mine' : '') + (c.flag && !c.open ? ' flag' : '')
+        b.textContent = c.open ? (c.mine ? '*' : (c.n || '')) : (c.flag ? 'F' : '')
+        b.oncontextmenu = (e) => {
+          e.preventDefault()
+          if (!alive || c.open) return
+          c.flag = !c.flag
+          render()
+        }
+        b.onclick = () => reveal(i)
+        grid.appendChild(b)
+      })
+    }
+
+    document.getElementById('reset').onclick = build
+    build()
+  </script>
+</body>
+</html>

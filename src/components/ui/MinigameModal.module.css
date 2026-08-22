@@ -1,0 +1,127 @@
+.wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 10, 14, 0.66);
+  pointer-events: auto;
+}
+
+.card {
+  width: min(92vw, 420px);
+  padding: 22px;
+  border-radius: 18px;
+  background: #f7f8fa;
+  color: #1e272e;
+  text-align: center;
+}
+
+.cardWide {
+  width: min(96vw, 720px);
+  padding: 16px 16px 18px;
+}
+
+.embed {
+  width: 100%;
+  height: min(62vh, 420px);
+  border: 0;
+  border-radius: 12px;
+  background: #0f172a;
+  margin: 8px 0 12px;
+}
+
+.scoreLine {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: #0984e3;
+}
+
+.kicker {
+  margin: 0;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: #0984e3;
+}
+
+.desc {
+  opacity: 0.8;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.gameBody {
+  margin: 14px 0 18px;
+}
+
+.reactionPad {
+  width: 100%;
+  min-height: 160px;
+  border: 0;
+  border-radius: 16px;
+  background: #dfe6e9;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reactionPad.go {
+  background: #55efc4;
+}
+
+.padGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pad {
+  height: 72px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.mineGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.mineCell {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 8px;
+  background: #636e72;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.mineCell.open {
+  background: #b2bec3;
+  color: #2d3436;
+}
+
+.smallBtn,
+.close {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.smallBtn {
+  background: #0984e3;
+  color: #fff;
+}
+
+.close {
+  background: #2d3436;
+  color: #fff;
+}
