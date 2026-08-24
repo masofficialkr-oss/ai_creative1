@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { Canvas } from '@react-three/fiber'
 import Experience from './components/3d/Experience'
 import Crosshair from './components/ui/Crosshair'
@@ -82,6 +83,7 @@ export default function App() {
       <PointerResume />
       <PerfOverlay />
       <BootOverlay />
+      <Analytics />
     </div>
   )
 }
