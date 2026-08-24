@@ -1,12 +1,14 @@
 import * as THREE from 'three'
 import { surfacePosition } from '../config/planet'
 import { COLLECTIBLES, COLLECTIBLE_TOTAL } from '../data/collectibles'
-import { LANDMARK_DEFS, HINT_DEFS } from '../data/worldLayout'
+import { LANDMARK_DEFS, HINT_DEFS, STORY_PATH } from '../data/worldLayout'
 import MinigameManager from '../managers/MinigameManager'
 import QuestManager from '../managers/QuestManager'
 import { HINT_QUEST_TARGET } from './ending'
+import { stampInteractionArray } from './stampPose'
+import { roadFacingHeading } from '../utils/pathSampler'
 
-/** InteractableObject mail 고도와 동일 — 가이드가 공중을 가리키지 않게 */
+/** @deprecated use STAMP_SURFACE_ALTITUDE from stampPose */
 export const GUIDE_MAIL_ALTITUDE = 0.15
 export const GUIDE_HINT_ALTITUDE = 1.4
 export const GUIDE_ARCADE_ALTITUDE = 1.6
@@ -69,13 +71,13 @@ export function updateGuideDirection(playerPos, camera, fallbackFwd) {
   _to.normalize()
   guideTarget.tangentDir.copy(_to)
 
-  camera.getWorldDirection(_camFwd)
-  _fwd.copy(_camFwd).addScaledVector(_up, -_camFwd.dot(_up))
-  if (_fwd.lengthSq() < 1e-8) {
-    if (fallbackFwd && fallbackFwd.lengthSq() > 1e-8) {
-      _fwd.copy(fallbackFwd)
-      _fwd.addScaledVector(_up, -_fwd.dot(_up))
-    }
+  // 3인칭: 걸어갈 방향은 플레이어 forward 기준 (카메라 시선과 어긋남)
+  if (fallbackFwd && fallbackFwd.lengthSq() > 1e-8) {
+    _fwd.copy(fallbackFwd)
+    _fwd.addScaledVector(_up, -_fwd.dot(_up))
+  } else {
+    camera.getWorldDirection(_camFwd)
+    _fwd.copy(_camFwd).addScaledVector(_up, -_camFwd.dot(_up))
   }
   if (_fwd.lengthSq() < 1e-8) {
     guideTarget.hudAngle = 0
@@ -151,7 +153,9 @@ export function updateGuideTarget(
       playerPos,
       (item) => {
         const lm = landmarkById.get(item.id)
-        return lm ? surfacePosition(lm.lat, lm.lon, GUIDE_MAIL_ALTITUDE) : null
+        if (!lm) return null
+        const heading = roadFacingHeading(lm.lat, lm.lon, STORY_PATH)
+        return stampInteractionArray(lm.lat, lm.lon, heading)
       },
     )
     best = pick.best

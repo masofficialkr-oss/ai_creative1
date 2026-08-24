@@ -23,6 +23,7 @@ import QuestManager from '../../managers/QuestManager'
 import { audioManager } from '../../systems/audio/audioManager'
 import { ASSETS } from '../../config/assets'
 import { COLLECTIBLES } from '../../data/collectibles'
+import { roadFacingHeading } from '../../utils/pathSampler'
 import { installQaHooks } from '../../systems/qaHooks'
 import './ExternalModel'
 
@@ -84,6 +85,7 @@ function WeatherFog() {
 
 function World() {
   const landmarks = WorldManager.getInstance().landmarks
+  const path = WorldManager.getInstance().path
   const collectibleIds = new Set(COLLECTIBLES.map((c) => c.id))
 
   return (
@@ -105,6 +107,11 @@ function World() {
           lat={item.lat}
           lon={item.lon}
           altitude={0.15}
+          heading={
+            collectibleIds.has(item.id)
+              ? roadFacingHeading(item.lat, item.lon, path)
+              : null
+          }
           color={item.labelColor}
           collectibleId={collectibleIds.has(item.id) ? item.id : null}
           title={item.title}

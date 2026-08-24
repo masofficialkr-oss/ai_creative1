@@ -33,16 +33,16 @@ export default function MissionBrief() {
         <div className={styles.shots}>
           <figure className={styles.shot}>
             <img
-              src="/guide/stamp-spot.svg"
-              alt="벽 근처에 붙은 우표 모양 예시"
+              src="/guide/stamp-location.png"
+              alt="벽 근처에 붙은 우표 위치 예시"
               width={320}
               height={180}
             />
-            <figcaption>1. 우표 위치·모양 — 벽·건물 옆에 붙습니다</figcaption>
+            <figcaption>1. 우표 위치 — 건물 벽에 붙어 있습니다</figcaption>
           </figure>
           <figure className={styles.shot}>
             <img
-              src="/guide/stamp-letter.svg"
+              src="/guide/stamp-letter-popup.png"
               alt="우표 획득 시 우편 팝업 예시"
               width={320}
               height={180}
