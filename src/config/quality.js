@@ -38,8 +38,8 @@ export const QUALITY_PRESETS = {
 /** 판정 전 초기값. 보수적으로 시작해 감지 후 올린다. */
 export const INITIAL_TIER = 'medium'
 
-/** 전시용 고정값. null이면 자동 판정. */
-export const FORCED_TIER = null
+/** 전시용 고정값. 심사/시연은 예산 준수가 우선이므로 low로 고정한다. */
+export const FORCED_TIER = 'low'
 
 export function getPreset(tier) {
   return QUALITY_PRESETS[tier] ?? QUALITY_PRESETS[INITIAL_TIER]
