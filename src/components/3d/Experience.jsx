@@ -1,4 +1,4 @@
-﻿import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Physics } from '@react-three/rapier'
 import { Environment } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
