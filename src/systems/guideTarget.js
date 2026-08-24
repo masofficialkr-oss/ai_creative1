@@ -71,13 +71,11 @@ export function updateGuideDirection(playerPos, camera, fallbackFwd) {
   _to.normalize()
   guideTarget.tangentDir.copy(_to)
 
-  // 3인칭: 걸어갈 방향은 플레이어 forward 기준 (카메라 시선과 어긋남)
-  if (fallbackFwd && fallbackFwd.lengthSq() > 1e-8) {
-    _fwd.copy(fallbackFwd)
-    _fwd.addScaledVector(_up, -_fwd.dot(_up))
-  } else {
-    camera.getWorldDirection(_camFwd)
-    _fwd.copy(_camFwd).addScaledVector(_up, -_camFwd.dot(_up))
+  // HUD ▲는 화면(카메라) 기준 — 3D 바늘(tangentDir)과 분리
+  camera.getWorldDirection(_camFwd)
+  _fwd.copy(_camFwd).addScaledVector(_up, -_camFwd.dot(_up))
+  if (_fwd.lengthSq() < 1e-8 && fallbackFwd && fallbackFwd.lengthSq() > 1e-8) {
+    _fwd.copy(fallbackFwd).addScaledVector(_up, -fallbackFwd.dot(_up))
   }
   if (_fwd.lengthSq() < 1e-8) {
     guideTarget.hudAngle = 0

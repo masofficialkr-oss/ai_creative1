@@ -46,9 +46,11 @@ try {
   toTarget.addScaledVector(up, -toTarget.dot(up)).normalize()
   assert.ok(guideTarget.tangentDir.dot(toTarget) > 0.98, '접선 방향이 목표를 향해야 함')
 
-  const walkFwd = playerFwd.clone().addScaledVector(up, -playerFwd.dot(up)).normalize()
-  const walkRight = walkFwd.clone().cross(up).normalize()
-  const expectAngle = Math.atan2(toTarget.dot(walkRight), toTarget.dot(walkFwd))
+  const camFwd = new THREE.Vector3()
+  camera.getWorldDirection(camFwd)
+  camFwd.addScaledVector(up, -camFwd.dot(up)).normalize()
+  const camRight = camFwd.clone().cross(up).normalize()
+  const expectAngle = Math.atan2(toTarget.dot(camRight), toTarget.dot(camFwd))
   assert.ok(
     Math.abs(guideTarget.hudAngle - expectAngle) < 0.05,
     `hudAngle ${guideTarget.hudAngle} vs ${expectAngle}`,

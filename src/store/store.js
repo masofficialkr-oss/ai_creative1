@@ -183,10 +183,12 @@ export const useGameStore = create((set, get) => ({
   addScore: (n) => set({ score: get().score + n }),
   collectCoin: (id) => {
     if (get().collectedCoinIds.includes(id)) return
+    const collectedCoinIds = [...get().collectedCoinIds, id]
+    QuestManager.getInstance().setProgress('q_collect_gold', collectedCoinIds.length)
     set({
       coins: get().coins + 1,
       score: get().score + 10,
-      collectedCoinIds: [...get().collectedCoinIds, id],
+      collectedCoinIds,
     })
   },
 

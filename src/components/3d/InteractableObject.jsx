@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Text } from '@react-three/drei'
 import * as THREE from 'three'
 import { useGameStore } from '../../store/store'
 import SurfaceObject, { useSurfacePose } from './SurfaceGroup'
@@ -10,39 +9,6 @@ import { STAMP_LOCAL_OFFSET, STAMP_SURFACE_ALTITUDE } from '../../systems/stampP
 
 const INTERACT_DISTANCE = 5.5
 const worldPos = new THREE.Vector3()
-
-function StampPlaque({ stamp, color }) {
-  return (
-    <group>
-      <mesh position={[0, 0, 0.02]} castShadow receiveShadow>
-        <boxGeometry args={[0.56, 0.68, 0.05]} />
-        <meshStandardMaterial
-          color={color}
-          emissive={color}
-          emissiveIntensity={0.42}
-          roughness={0.55}
-          metalness={0.08}
-        />
-      </mesh>
-      <mesh position={[0, 0, 0.06]}>
-        <boxGeometry args={[0.62, 0.74, 0.012]} />
-        <meshStandardMaterial color="#f7f1e4" roughness={0.9} />
-      </mesh>
-      <Text
-        position={[0, 0, 0.09]}
-        fontSize={0.13}
-        color="#1a1a1a"
-        anchorX="center"
-        anchorY="middle"
-        maxWidth={0.48}
-        outlineWidth={0.004}
-        outlineColor="#ffffff"
-      >
-        {stamp}
-      </Text>
-    </group>
-  )
-}
 
 /**
  * 건물 벽면 우표(collectible) 또는 일반 상호작용 기둥.
@@ -130,11 +96,7 @@ export default function InteractableObject({
   })
 
   const inner = isWallStamp ? (
-    <group ref={anchorRef} position={anchorPos}>
-      {!collected && (
-        <StampPlaque stamp={collectible.stamp} color={collectible.stampColor} />
-      )}
-    </group>
+    <group ref={anchorRef} position={anchorPos} />
   ) : (
     <group ref={anchorRef} position={anchorPos}>
       <mesh ref={meshRef} castShadow>

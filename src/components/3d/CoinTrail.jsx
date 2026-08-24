@@ -7,6 +7,7 @@ import { useGameStore } from '../../store/store'
 import { audioManager } from '../../systems/audio/audioManager'
 import WorldManager from '../../managers/WorldManager'
 import { sampleAlongPath } from '../../utils/pathSampler'
+import { COIN_SPACING, COIN_TOTAL } from '../../data/coins'
 
 const tmp = new THREE.Vector3()
 
@@ -45,15 +46,14 @@ function Coin({ lat, lon, id }) {
   )
 }
 
-/** 코인 간 월드 거리. 경로 전체(약 795u)에 56개가 고르게 깔린다. */
-const COIN_SPACING = 14
+/** 코인 간 월드 거리. 경로 전체(약 795u)에 COIN_TOTAL개가 고르게 깔린다. */
 
 export default function CoinTrail() {
   const coins = useRef(null)
   if (!coins.current) {
     const points = WorldManager.getInstance().path
     coins.current = sampleAlongPath(points, COIN_SPACING)
-      .slice(0, 56)
+      .slice(0, COIN_TOTAL)
       .map((p, i) => ({ id: `coin-${i}`, lat: p.lat, lon: p.lon }))
   }
 

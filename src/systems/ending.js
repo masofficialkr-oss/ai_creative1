@@ -59,5 +59,5 @@ export function buildEndingSummary(state) {
 }
 
 export function areAllQuestsDone() {
-  return QuestManager.getInstance().quests.every((q) => q.done)
+  return QuestManager.getInstance().quests.every((q) => q.optional || q.done)
 }

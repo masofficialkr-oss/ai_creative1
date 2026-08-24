@@ -29,10 +29,12 @@
 }
 
 .arrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #a3e635;
-  font-size: 1rem;
-  line-height: 1;
+  line-height: 0;
+  flex-shrink: 0;
 }
 
 .bannerHint .arrow {

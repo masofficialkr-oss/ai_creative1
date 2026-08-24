@@ -1,27 +1,27 @@
 {
-  "실행시각": "2026-08-24T05:31:37.757Z",
+  "실행시각": "2026-08-24T06:25:07.602Z",
   "주소": "http://localhost:5173/",
   "webgl": {
     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
-  "월드준비초": 0.1,
+  "월드준비초": 0.2,
   "포인터락": false,
   "렌더지표": {
     "fps": 2,
-    "frameMs": 589,
+    "frameMs": 427.6,
     "calls": 78,
     "triangles": 165404,
-    "geometries": 201,
+    "geometries": 195,
     "textures": 14,
-    "programs": 19
+    "programs": 12
   },
-  "걷기이동거리": 12.104405446067751,
+  "걷기이동거리": 11.61485687164595,
   "최종위치": {
-    "x": 4.067395670923349,
-    "y": 56.736858142223184,
-    "z": 106.2291637009602,
-    "r": 120.50000000000003
+    "x": 4.180502509041712,
+    "y": 56.737973539885836,
+    "z": 106.22417689659503,
+    "r": 120.5
   },
   "결함": [],
   "경고": [
@@ -29,14 +29,6 @@
     "포인터 락이 걸리지 않았다 (헤드리스 한계 가능 — 실기기에서 확인)"
   ],
   "콘솔로그": [
-    {
-      "type": "debug",
-      "text": "[vite] connecting..."
-    },
-    {
-      "type": "debug",
-      "text": "[vite] connected."
-    },
     {
       "type": "debug",
       "text": "[vite] connecting..."
@@ -75,7 +67,7 @@
     },
     {
       "type": "log",
-      "text": "%c[Vercel Web Analytics]%c [view] http://localhost:5173/ color: rgb(120, 120, 120) color: inherit {o: http://localhost:5173/, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, ts: 1787549404810} /_vercel/insights/view"
+      "text": "%c[Vercel Web Analytics]%c [view] http://localhost:5173/ color: rgb(120, 120, 120) color: inherit {o: http://localhost:5173/, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, ts: 1787552574362} /_vercel/insights/view"
     }
   ]
 }

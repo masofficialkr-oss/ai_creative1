@@ -1,6 +1,8 @@
 /**
  * 퀘스트 매니저 (싱글톤)
  */
+import { COIN_TOTAL } from '../data/coins.js'
+
 class QuestManager {
   constructor() {
     if (QuestManager._instance) return QuestManager._instance
@@ -24,6 +26,15 @@ class QuestManager {
         done: false,
         progress: 0,
         target: 9,
+      },
+      {
+        id: 'q_collect_gold',
+        title: '골드 획득',
+        description: '길가 금색 코인을 모으세요.',
+        done: false,
+        progress: 0,
+        target: COIN_TOTAL,
+        optional: true,
       },
       {
         id: 'q_find_hints',

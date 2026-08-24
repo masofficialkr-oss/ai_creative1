@@ -141,6 +141,9 @@ export default function Experience() {
       if (state.collectedIds.length !== prev.collectedIds.length) {
         quests.setProgress('q_enter_building', state.collectedIds.length)
       }
+      if (state.collectedCoinIds.length !== prev.collectedCoinIds.length) {
+        quests.setProgress('q_collect_gold', state.collectedCoinIds.length)
+      }
       if (state.activeMinigame === null && prev.activeMinigame) {
         quests.complete('q_minigame')
       }
