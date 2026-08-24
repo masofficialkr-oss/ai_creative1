@@ -233,9 +233,25 @@ if (tray && !/\b0\s*\/\s*9\b/.test(countText.replace(/\s+/g, ''))) {
 
 // 전진. 실제로 움직였는지 좌표로 확인한다 (입력·물리가 죽어 있으면 여기서 걸린다)
 const posBefore = await readPos(page)
+await page.evaluate(() => {
+  window.__walkCamLagMax = 0
+  window.__walkCamJitterMax = 0
+})
 await page.keyboard.down('KeyW')
-await page.waitForTimeout(3000)
+await page.waitForTimeout(700)
+await page.evaluate(() => {
+  window.__walkCamLagMax = 0
+  window.__walkCamJitterMax = 0
+  if (window.__prevCamPos && window.__smoothedCamPos) {
+    window.__prevCamPos.copy(window.__smoothedCamPos)
+  }
+})
+await page.waitForTimeout(2300)
 await page.keyboard.up('KeyW')
+const walkCam = await page.evaluate(() => ({
+  lagMax: window.__walkCamLagMax ?? null,
+  jitterMax: window.__walkCamJitterMax ?? null,
+}))
 const posAfter = await readPos(page)
 await shoot(page, SHOTS[2].id, SHOTS[2].label)
 const perfWalk = await readPerf(page)
@@ -249,6 +265,19 @@ if (walked === null) errors.push('window.__playerPose를 읽을 수 없다')
 // SwiftShader는 물리 스텝이 벽시계를 못 따라가 이동거리가 짧다. 완전 정지(1u 미만)만 결함으로 본다.
 else if (walked < 1) errors.push(`W를 3초 눌렀는데 ${walked.toFixed(1)}u만 이동했다. 조작 불가 상태다`)
 else if (walked < 4) warnings.push(`W 3초 이동 ${walked.toFixed(1)}u (SwiftShader에서 물리 지연 가능, 실기기 재확인)`)
+
+if (walkCam.lagMax != null) {
+  console.log(
+    `  걷기 카메라 lagMax ${walkCam.lagMax.toFixed(3)} jitterMax ${(walkCam.jitterMax ?? 0).toFixed(3)}`,
+  )
+  if (walkCam.lagMax > 1.2) {
+    errors.push(`걷기 카메라 지연 과다 lagMax=${walkCam.lagMax.toFixed(3)} (흔들림 원인)`)
+  } else if ((walkCam.jitterMax ?? 0) > 0.55) {
+    warnings.push(
+      `걷기 카메라 프레임 지터 ${walkCam.jitterMax.toFixed(3)} (헤드리스 스파이크 가능 — 실기 확인)`,
+    )
+  }
+}
 
 // 지면에 붙어 있는지 — 뚫고 떨어지거나 떠 있으면 여기서 걸린다
 if (posAfter) {
