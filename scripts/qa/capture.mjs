@@ -191,6 +191,22 @@ if (!startedBeforeClick) {
     .catch(() => false)
   if (!started) errors.push('시작 버튼 클릭 실패')
 }
+// 목표 안내 팝업을 닫아야 이동·가이드 QA가 진행된다
+const briefClose = page.getByTestId('mission-brief-close')
+try {
+  await briefClose.waitFor({ state: 'visible', timeout: 8000 })
+  await page.evaluate(() => {
+    const b = document.querySelector('[data-testid="mission-brief-close"]')
+    if (b) b.click()
+  })
+  await page
+    .waitForFunction(() => !document.querySelector('[data-testid="mission-brief-close"]'), {
+      timeout: 5000,
+    })
+    .catch(() => errors.push('목표 안내 팝업이 닫히지 않았다'))
+} catch {
+  errors.push('목표 안내 팝업이 나타나지 않았다')
+}
 await page.waitForTimeout(2000)
 await shoot(page, SHOTS[1].id, SHOTS[1].label)
 

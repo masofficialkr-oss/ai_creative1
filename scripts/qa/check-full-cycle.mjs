@@ -29,6 +29,13 @@ async function startGame(page) {
   await page.waitForFunction(() => !document.querySelector('[data-testid="start-cta"]'), {
     timeout: 8000,
   })
+  await page.waitForSelector('[data-testid="mission-brief-close"]', { timeout: 8000 })
+  await page.evaluate(() => {
+    document.querySelector('[data-testid="mission-brief-close"]')?.click()
+  })
+  await page.waitForFunction(() => !document.querySelector('[data-testid="mission-brief-close"]'), {
+    timeout: 5000,
+  })
   await page.waitForTimeout(600)
 }
 

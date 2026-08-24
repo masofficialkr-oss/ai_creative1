@@ -31,6 +31,7 @@ export default function UIOverlay() {
   const togglePerf = useGameStore((s) => s.togglePerf)
   const weather = useGameStore((s) => s.weather)
   const showEnding = useGameStore((s) => s.showEnding)
+  const showMissionBrief = useGameStore((s) => s.showMissionBrief)
 
   const [clock, setClock] = useState(() => ({
     date: TimeManager.getInstance().formatDate(),
@@ -70,7 +71,13 @@ export default function UIOverlay() {
     ? `G — 힌트/게임기 안내 ${showGuide ? '(ON)' : '(OFF)'}`
     : `G — 최근접 우표 안내 ${showGuide ? '(ON)' : '(OFF)'}`
   const hudHidden =
-    !isStarted || modalContent || activeEvent || activeLetter || activeMinigame || showEnding
+    !isStarted ||
+    modalContent ||
+    activeEvent ||
+    activeLetter ||
+    activeMinigame ||
+    showEnding ||
+    showMissionBrief
 
   const promptLabel =
     interactHint === 'minigame'

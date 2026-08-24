@@ -18,7 +18,8 @@ function hasBlockingOverlay(state) {
     !!state.modalContent ||
     !!state.activeLetter ||
     !!state.activeEvent ||
-    !!state.activeMinigame
+    !!state.activeMinigame ||
+    !!state.showMissionBrief
   )
 }
 
@@ -40,6 +41,7 @@ export const useGameStore = create((set, get) => ({
       activeLetter: null,
       showKeyHelp: true,
       showGuide: true,
+      showMissionBrief: !!isStarted,
       score: 0,
       coins: 0,
       collectedCoinIds: [],
@@ -263,6 +265,9 @@ export const useGameStore = create((set, get) => ({
       window.__showGuide = next
     }
   },
+
+  showMissionBrief: false,
+  dismissMissionBrief: () => set({ showMissionBrief: false }),
 
   qualityTier: INITIAL_TIER,
   qualityReason: 'PENDING',

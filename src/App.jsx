@@ -14,6 +14,7 @@ import GuideHud from './components/ui/GuideHud'
 import PointerResume from './components/ui/PointerResume'
 import OverlayPointerSync from './components/ui/OverlayPointerSync'
 import EndingOverlay from './components/ui/EndingOverlay'
+import MissionBrief from './components/ui/MissionBrief'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import { useGameStore } from './store/store'
 import { isGameplayBlocked } from './systems/pointerSession'
@@ -79,6 +80,7 @@ export default function App() {
       <EventBanner />
       <MinigameModal />
       <EndingOverlay />
+      <MissionBrief />
       <OverlayPointerSync />
       <PointerResume />
       <PerfOverlay />

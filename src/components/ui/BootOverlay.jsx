@@ -1,7 +1,6 @@
 import { useGameStore } from '../../store/store'
 import {
   enterExhibitFullscreen,
-  requestCanvasPointerLock,
 } from '../../systems/pointerSession'
 import { audioManager } from '../../systems/audio/audioManager'
 import styles from './BootOverlay.module.css'
@@ -24,10 +23,7 @@ export default function BootOverlay() {
     audioManager.unlock()
     await enterExhibitFullscreen()
     setStarted(true)
-    // 같은 클릭 제스처로 캔버스 락 시도 (추가 클릭 불필요)
-    window.requestAnimationFrame(() => {
-      requestCanvasPointerLock(document.querySelector('canvas'))
-    })
+    // 목표 팝업(MissionBrief)을 먼저 보여 준 뒤, 닫을 때 포인터 락
   }
 
   return (

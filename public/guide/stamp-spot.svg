@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="½ ü˜ °\ Ü">
+  <rect width="640" height="360" fill="#3d5a73"/>
+  <rect x="0" y="260" width="640" height="100" fill="#5a7a4a"/>
+  <rect x="80" y="40" width="280" height="220" fill="#6b737c"/>
+  <rect x="100" y="70" width="70" height="90" fill="#9ec9e8" opacity="0.55"/>
+  <rect x="190" y="70" width="70" height="90" fill="#9ec9e8" opacity="0.55"/>
+  <rect x="100" y="175" width="160" height="50" fill="#4a5158"/>
+  <rect x="300" y="120" width="52" height="64" rx="3" fill="#fd79a8" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>
+  <text x="326" y="158" text-anchor="middle" fill="#1a1a1a" font-family="system-ui,sans-serif" font-size="16" font-weight="700">AI</text>
+  <path d="M360 152 L420 152" stroke="#ffe082" stroke-width="3" marker-end="url(#a)"/>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#ffe082"/>
+    </marker>
+  </defs>
+  <text x="430" y="148" fill="#ffe082" font-family="system-ui,sans-serif" font-size="18" font-weight="700">°\</text>
+  <text x="430" y="172" fill="#e8eef4" font-family="system-ui,sans-serif" font-size="13">½·t< </text>
+</svg>

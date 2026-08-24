@@ -28,6 +28,7 @@ export function isGameplayBlocked(state) {
     !!state.activeMinigame ||
     !!state.activeLetter ||
     !!state.showMinigameTipBanner ||
+    !!state.showMissionBrief ||
     !!state.showEnding
   )
 }

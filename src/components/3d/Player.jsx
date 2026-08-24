@@ -21,7 +21,7 @@ import {
 } from '../../systems/pointerSession'
 
 const WALK_SPEED = 4.2
-const RUN_SPEED = 6.4
+const RUN_SPEED = 8.0
 const LOOK_SENS = 0.002
 const CAM_DIST = 6.2
 const CAM_HEIGHT = 2.4

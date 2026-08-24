@@ -12,6 +12,7 @@ function isGameplayBlocked(state) {
     !!state.activeMinigame ||
     !!state.activeLetter ||
     !!state.showMinigameTipBanner ||
+    !!state.showMissionBrief ||
     !!state.showEnding
   )
 }
@@ -30,6 +31,7 @@ const playing = {
   activeMinigame: null,
   activeLetter: null,
   showMinigameTipBanner: false,
+  showMissionBrief: false,
 }
 
 assert.equal(isGameplayBlocked(playing), false)
@@ -57,6 +59,10 @@ assert.equal(
 )
 assert.equal(
   isGameplayBlocked({ ...playing, showMinigameTipBanner: true }),
+  true,
+)
+assert.equal(
+  isGameplayBlocked({ ...playing, showMissionBrief: true }),
   true,
 )
 assert.deepEqual(sync({ ...playing, activeLetter: { id: 1 } }, false, true), {

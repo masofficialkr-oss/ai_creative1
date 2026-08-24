@@ -32,7 +32,14 @@ export default function GuideBeacon() {
   useFrame(({ camera }) => {
     const { showGuide, collectedIds, foundHintIds, isStarted } = useGameStore.getState()
     if (!isStarted) return
-    updateGuideTarget(playerPose.position, camera, collectedIds, foundHintIds, showGuide)
+    updateGuideTarget(
+      playerPose.position,
+      camera,
+      collectedIds,
+      foundHintIds,
+      showGuide,
+      playerPose.forward,
+    )
 
     const arrow = arrowRef.current
     const ring = ringRef.current
@@ -68,8 +75,7 @@ export default function GuideBeacon() {
     ring.quaternion.setFromUnitVectors(_zUp, _up)
     ring.position.copy(playerPose.position).addScaledVector(_up, 0.12)
 
-    _fwd.copy(guideTarget.position).sub(playerPose.position)
-    _fwd.addScaledVector(_up, -_fwd.dot(_up))
+    _fwd.copy(guideTarget.tangentDir)
     if (_fwd.lengthSq() < 1e-6) _fwd.copy(playerPose.forward)
     _fwd.normalize()
     _right.copy(_up).cross(_fwd).normalize()

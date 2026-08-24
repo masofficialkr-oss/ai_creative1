@@ -6,10 +6,14 @@ import MinigameManager from '../managers/MinigameManager'
 import QuestManager from '../managers/QuestManager'
 import { HINT_QUEST_TARGET } from './ending'
 
+/** InteractableObject mail 고도와 동일 — 가이드가 공중을 가리키지 않게 */
+export const GUIDE_MAIL_ALTITUDE = 0.15
+export const GUIDE_HINT_ALTITUDE = 1.4
+export const GUIDE_ARCADE_ALTITUDE = 1.6
+
 /**
  * G 안내 우선순위:
- * 1) 미수집 우표 → 2) 퀘스트용 힌트(2개 미만) → 3) 미니게임 스테이션 → 완료
- * 힌트 전부 강제하지 않는다 (엔딩 분기용 선택 탐험).
+ * 1) 미수집 우표 → 2) 퀘스트용 힌트 → 3) 미니게임 스테이션 → 완료
  */
 export const guideTarget = {
   active: false,
@@ -18,6 +22,13 @@ export const guideTarget = {
   title: '',
   distance: Infinity,
   position: new THREE.Vector3(),
+  /** 접선 평면 목표 방향 (정규화) */
+  tangentDir: new THREE.Vector3(0, 0, 1),
+  /**
+   * HUD ▲ 회전(rad). 0 = 카메라 전방(화면 위).
+   * CSS rotate에는 -hudAngle 을 쓴다 (수학 CCW vs CSS CW).
+   */
+  hudAngle: 0,
   screenX: 0,
   screenY: 0,
   onScreen: false,
@@ -26,6 +37,10 @@ export const guideTarget = {
 const landmarkById = new Map(LANDMARK_DEFS.map((l) => [l.id, l]))
 const _to = new THREE.Vector3()
 const _ndc = new THREE.Vector3()
+const _up = new THREE.Vector3()
+const _fwd = new THREE.Vector3()
+const _right = new THREE.Vector3()
+const _camFwd = new THREE.Vector3()
 
 function projectToScreen(camera) {
   _ndc.copy(guideTarget.position).project(camera)
@@ -34,12 +49,52 @@ function projectToScreen(camera) {
   guideTarget.screenY = THREE.MathUtils.clamp(_ndc.y, -1, 1)
 }
 
+/**
+ * 접선 방향 + 카메라 기준 HUD 각도.
+ * @param {THREE.Vector3} playerPos
+ * @param {THREE.Camera} camera
+ * @param {THREE.Vector3} [fallbackFwd]
+ */
+export function updateGuideDirection(playerPos, camera, fallbackFwd) {
+  _up.copy(playerPos).normalize()
+  _to.copy(guideTarget.position).sub(playerPos)
+  _to.addScaledVector(_up, -_to.dot(_up))
+  if (_to.lengthSq() < 1e-8) {
+    if (fallbackFwd && fallbackFwd.lengthSq() > 1e-8) {
+      guideTarget.tangentDir.copy(fallbackFwd).normalize()
+    }
+    guideTarget.hudAngle = 0
+    return
+  }
+  _to.normalize()
+  guideTarget.tangentDir.copy(_to)
+
+  camera.getWorldDirection(_camFwd)
+  _fwd.copy(_camFwd).addScaledVector(_up, -_camFwd.dot(_up))
+  if (_fwd.lengthSq() < 1e-8) {
+    if (fallbackFwd && fallbackFwd.lengthSq() > 1e-8) {
+      _fwd.copy(fallbackFwd)
+      _fwd.addScaledVector(_up, -_fwd.dot(_up))
+    }
+  }
+  if (_fwd.lengthSq() < 1e-8) {
+    guideTarget.hudAngle = 0
+    return
+  }
+  _fwd.normalize()
+  _right.copy(_fwd).cross(_up).normalize()
+  const x = _to.dot(_right)
+  const z = _to.dot(_fwd)
+  guideTarget.hudAngle = Math.atan2(x, z)
+}
+
 function clearGuide() {
   guideTarget.active = false
   guideTarget.mode = null
   guideTarget.id = null
   guideTarget.title = ''
   guideTarget.distance = Infinity
+  guideTarget.hudAngle = 0
 }
 
 function pickNearest(list, playerPos, getPose) {
@@ -65,8 +120,16 @@ function pickNearest(list, playerPos, getPose) {
  * @param {string[]} collectedIds
  * @param {string[]} foundHintIds
  * @param {boolean} enabled
+ * @param {THREE.Vector3} [fallbackFwd]
  */
-export function updateGuideTarget(playerPos, camera, collectedIds, foundHintIds, enabled) {
+export function updateGuideTarget(
+  playerPos,
+  camera,
+  collectedIds,
+  foundHintIds,
+  enabled,
+  fallbackFwd,
+) {
   if (!enabled) {
     clearGuide()
     return
@@ -88,7 +151,7 @@ export function updateGuideTarget(playerPos, camera, collectedIds, foundHintIds,
       playerPos,
       (item) => {
         const lm = landmarkById.get(item.id)
-        return lm ? surfacePosition(lm.lat, lm.lon, 2.2) : null
+        return lm ? surfacePosition(lm.lat, lm.lon, GUIDE_MAIL_ALTITUDE) : null
       },
     )
     best = pick.best
@@ -98,14 +161,14 @@ export function updateGuideTarget(playerPos, camera, collectedIds, foundHintIds,
     const pick = pickNearest(
       HINT_DEFS.filter((h) => !foundHintIds.includes(h.id)),
       playerPos,
-      (h) => surfacePosition(h.lat, h.lon, 1.4),
+      (h) => surfacePosition(h.lat, h.lon, GUIDE_HINT_ALTITUDE),
     )
     best = pick.best
     bestDist = pick.bestDist
     mode = 'hint'
   } else if (!minigameDone) {
     const pick = pickNearest(MinigameManager.getInstance().getAll(), playerPos, (g) =>
-      surfacePosition(g.lat, g.lon, 1.6),
+      surfacePosition(g.lat, g.lon, GUIDE_ARCADE_ALTITUDE),
     )
     best = pick.best
     bestDist = pick.bestDist
@@ -123,5 +186,6 @@ export function updateGuideTarget(playerPos, camera, collectedIds, foundHintIds,
   guideTarget.title =
     mode === 'arcade' ? best.title || '미니게임' : best.title || ''
   guideTarget.distance = bestDist
+  updateGuideDirection(playerPos, camera, fallbackFwd)
   projectToScreen(camera)
 }
