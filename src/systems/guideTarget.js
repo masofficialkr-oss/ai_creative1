@@ -27,8 +27,9 @@ export const guideTarget = {
   /** 접선 평면 목표 방향 (정규화) */
   tangentDir: new THREE.Vector3(0, 0, 1),
   /**
-   * HUD ▲ 회전(rad). 0 = 카메라 전방(화면 위).
-   * CSS rotate에는 -hudAngle 을 쓴다 (수학 CCW vs CSS CW).
+   * HUD ^ 회전(rad). 카메라 시야 기준.
+   * 0 = 화면 위, +π/2 = 화면 오른쪽, -π/2 = 왼쪽.
+   * CSS `rotate(hudAngle rad)` — 양수=시계방향과 일치 (부호 반전 금지).
    */
   hudAngle: 0,
   screenX: 0,
@@ -40,9 +41,10 @@ const landmarkById = new Map(LANDMARK_DEFS.map((l) => [l.id, l]))
 const _to = new THREE.Vector3()
 const _ndc = new THREE.Vector3()
 const _up = new THREE.Vector3()
-const _fwd = new THREE.Vector3()
-const _right = new THREE.Vector3()
+const _camUp = new THREE.Vector3()
+const _camRight = new THREE.Vector3()
 const _camFwd = new THREE.Vector3()
+const _camRot = new THREE.Matrix4()
 
 function projectToScreen(camera) {
   _ndc.copy(guideTarget.position).project(camera)
@@ -52,7 +54,8 @@ function projectToScreen(camera) {
 }
 
 /**
- * 접선 방향 + 카메라 기준 HUD 각도.
+ * 3D 바늘용 접선 방향 + HUD용 카메라 시야 각도.
+ * HUD는 화면에서 목표가 보이는 방향(좌/우/상/하)을 가리킨다.
  * @param {THREE.Vector3} playerPos
  * @param {THREE.Camera} camera
  * @param {THREE.Vector3} [fallbackFwd]
@@ -65,27 +68,29 @@ export function updateGuideDirection(playerPos, camera, fallbackFwd) {
     if (fallbackFwd && fallbackFwd.lengthSq() > 1e-8) {
       guideTarget.tangentDir.copy(fallbackFwd).normalize()
     }
-    guideTarget.hudAngle = 0
-    return
+  } else {
+    guideTarget.tangentDir.copy(_to).normalize()
   }
-  _to.normalize()
-  guideTarget.tangentDir.copy(_to)
 
-  // HUD ▲는 화면(카메라) 기준 — 3D 바늘(tangentDir)과 분리
-  camera.getWorldDirection(_camFwd)
-  _fwd.copy(_camFwd).addScaledVector(_up, -_camFwd.dot(_up))
-  if (_fwd.lengthSq() < 1e-8 && fallbackFwd && fallbackFwd.lengthSq() > 1e-8) {
-    _fwd.copy(fallbackFwd).addScaledVector(_up, -fallbackFwd.dot(_up))
+  // 카메라 시야 평면: +X 오른쪽, +Y 위, -Z 전방 (Three.js)
+  _camRot.extractRotation(camera.matrixWorld)
+  _camRight.setFromMatrixColumn(_camRot, 0).normalize()
+  _camUp.setFromMatrixColumn(_camRot, 1).normalize()
+  _camFwd.setFromMatrixColumn(_camRot, 2).normalize().multiplyScalar(-1)
+
+  _to.copy(guideTarget.position).sub(camera.position)
+  let sx = _to.dot(_camRight)
+  let sy = _to.dot(_camUp)
+  const sz = _to.dot(_camFwd)
+  if (sz < 0) {
+    sx = -sx
+    sy = -sy
   }
-  if (_fwd.lengthSq() < 1e-8) {
+  if (sx * sx + sy * sy < 1e-10) {
     guideTarget.hudAngle = 0
     return
   }
-  _fwd.normalize()
-  _right.copy(_fwd).cross(_up).normalize()
-  const x = _to.dot(_right)
-  const z = _to.dot(_fwd)
-  guideTarget.hudAngle = Math.atan2(x, z)
+  guideTarget.hudAngle = Math.atan2(sx, sy)
 }
 
 function clearGuide() {

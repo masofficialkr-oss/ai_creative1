@@ -6,7 +6,7 @@ import styles from './GuideHud.module.css'
 
 /**
  * 상단 최근접 우표/힌트 길안내. G키로 토글.
- * 각도는 guideTarget.hudAngle (접선·카메라 기준) — NDC atan2 사용 금지.
+ * hudAngle = 카메라 시야에서 목표가 있는 방향 (0=위, +π/2=오른쪽).
  */
 export default function GuideHud() {
   const showGuide = useGameStore((s) => s.showGuide)
@@ -64,7 +64,7 @@ export default function GuideHud() {
       <div className={bannerClass} role="status">
         <span
           className={styles.arrow}
-          style={{ transform: `rotate(${-snap.hudAngle}rad)` }}
+          style={{ transform: `rotate(${snap.hudAngle}rad)` }}
           aria-hidden
         >
           <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden>
