@@ -122,7 +122,7 @@ export default function Player() {
       if (!lockedRef.current) return
       yawRef.current += event.movementX * LOOK_SENS
       pitchRef.current = THREE.MathUtils.clamp(
-        pitchRef.current - event.movementY * LOOK_SENS,
+        pitchRef.current + event.movementY * LOOK_SENS,
         0.05,
         0.85,
       )

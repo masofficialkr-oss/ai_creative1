@@ -39,7 +39,7 @@ export const useGameStore = create((set, get) => ({
       collectedIds: [],
       activeLetter: null,
       showKeyHelp: true,
-      showGuide: false,
+      showGuide: true,
       score: 0,
       coins: 0,
       collectedCoinIds: [],
@@ -212,7 +212,7 @@ export const useGameStore = create((set, get) => ({
     const state = get()
     if (state.showEnding || state.endingSeen || !state.isStarted) return
     if (!areAllQuestsDone()) {
-      set({ pendingEnding: false })
+      if (state.pendingEnding) set({ pendingEnding: false })
       return
     }
     const summary = buildEndingSummary(state)
@@ -255,7 +255,7 @@ export const useGameStore = create((set, get) => ({
   showKeyHelp: true,
   toggleKeyHelp: () => set({ showKeyHelp: !get().showKeyHelp }),
 
-  showGuide: false,
+  showGuide: true,
   toggleGuide: () => {
     const next = !get().showGuide
     set({ showGuide: next })
