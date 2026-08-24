@@ -25,13 +25,11 @@ const RUN_SPEED = 8.0
 const LOOK_SENS = 0.002
 const CAM_DIST = 6.2
 const CAM_HEIGHT = 2.4
-const CAM_LAG_WALK = 42
+const CAM_LAG_WALK = 28
 const CAM_LAG_RUN = 80
-const UP_LAG_WALK = 42
+const UP_LAG_WALK = 28
 const UP_LAG_RUN = 60
 const RUN_CAM_SNAP = 0.72
-/** 걷기 카메라 위치 보간 하한 — 지연 누적으로 흔들리지 않게 */
-const WALK_CAM_MIN = 0.38
 const SURFACE_ALT = 0.5
 const COLLIDER_RADIUS = 0.45
 
@@ -297,40 +295,23 @@ export default function Player() {
     const upLag = sprint ? UP_LAG_RUN : UP_LAG_WALK
     const follow = 1 - Math.exp(-camLag * dt)
     const upFollow = 1 - Math.exp(-upLag * dt)
+    const alpha = sprint ? Math.max(follow, RUN_CAM_SNAP) : follow
+    const upAlpha = sprint ? Math.max(upFollow, RUN_CAM_SNAP) : upFollow
 
-    if (sprint) {
-      const alpha = Math.max(follow, RUN_CAM_SNAP)
-      smoothedCam.current.lerp(camDesired, alpha)
-      smoothedUp.current.lerp(up, Math.max(upFollow, RUN_CAM_SNAP)).normalize()
-      smoothedLook.current.lerp(lookAt, alpha)
-    } else {
-      const alpha = Math.max(follow, WALK_CAM_MIN)
-      smoothedCam.current.lerp(camDesired, alpha)
-      smoothedUp.current.copy(up)
-      smoothedLook.current.copy(lookAt)
-    }
+    smoothedCam.current.lerp(camDesired, alpha)
+    smoothedUp.current.lerp(up, upAlpha).normalize()
+    smoothedLook.current.lerp(lookAt, alpha)
 
     camera.position.copy(smoothedCam.current)
     camera.up.copy(smoothedUp.current)
     camera.lookAt(smoothedLook.current)
+    camera.updateMatrixWorld(true)
 
     if (import.meta.env.DEV && typeof window !== 'undefined') {
       window.__camLag = smoothedCam.current.distanceTo(camDesired)
       window.__sprinting = sprint
       window.__pointerLocked = pointerSession.isLocked
       window.__pointerNeedsResume = pointerSession.needsResume
-      if (!window.__prevCamPos) window.__prevCamPos = new THREE.Vector3()
-      window.__camJitter = smoothedCam.current.distanceTo(window.__prevCamPos)
-      window.__prevCamPos.copy(smoothedCam.current)
-      if (!window.__smoothedCamPos) window.__smoothedCamPos = new THREE.Vector3()
-      window.__smoothedCamPos.copy(smoothedCam.current)
-      if (!sprint && wish.lengthSq() > 0) {
-        window.__walkCamLagMax = Math.max(window.__walkCamLagMax ?? 0, window.__camLag)
-        window.__walkCamJitterMax = Math.max(window.__walkCamJitterMax ?? 0, window.__camJitter)
-      } else if (sprint) {
-        window.__walkCamLagMax = 0
-        window.__walkCamJitterMax = 0
-      }
     }
 
     body.setLinvel({ x: wish.x, y: wish.y, z: wish.z }, true)
